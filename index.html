@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>わいわい広場 登録アンケート</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* 背景をかわいい水玉模様にする */
+    body {
+      background-color: #fffaf0; /* Tailwindのorange-50に近い色 */
+      background-image: radial-gradient(#fed7aa 2px, transparent 2px), radial-gradient(#fed7aa 2px, transparent 2px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+    }
+    
+    /* 必須項目のラベルに赤いアスタリスクを付ける */
+    .required::after {
+      content: " *";
+      color: #ef4444; 
+    }
+    
+    /* セクションの点線ボーダー */
+    .section-border {
+      border-bottom: 4px dashed #fdba74; /* orange-300 */
+    }
+  </style>
+</head>
+<body class="p-4 md:p-8 text-gray-800 font-sans">
+
+  <div class="max-w-3xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border-4 border-orange-100">
+    <!-- ヘッダー -->
+    <div class="bg-gradient-to-r from-orange-400 via-yellow-400 to-pink-400 p-6 md:p-8 text-white text-center relative overflow-hidden">
+      <h1 class="text-2xl md:text-3xl font-extrabold tracking-wider drop-shadow-md">
+        🎈 わいわい広場 登録アンケート 🧸
+      </h1>
+      <p class="mt-2 text-sm md:text-base font-bold drop-shadow">必要事項をご記入の上、送信してください🎵</p>
+    </div>
+
+    <!-- フォーム部分 -->
+    <div class="p-6 md:p-10" id="formContainer">
+      
+      <!-- 説明文 -->
+      <div class="bg-orange-50 border-4 border-dashed border-orange-200 text-gray-700 p-5 rounded-2xl text-sm md:text-base leading-relaxed mb-8">
+        <p class="mb-2">令和８年度三宅小学校わいわい広場へのご登録は、下記の設問をご入力いただき、お申し込みください。<br>お申込みが確認でき次第、後日お子様に参加カードを小学校でお渡しいたします。</p>
+        <p class="mb-4 font-bold text-orange-800">わいわい広場へのご参加の際は、必ずその日の日付と保護者様のサインをご記入いただいた参加カードをお子様に持たせてください。</p>
+        <p class="text-red-600 font-bold text-sm md:text-base">※ごきょうだいで申し込みの場合、ひとりずつのお申込みが必要です</p>
+      </div>
+
+      <form id="registrationForm" class="space-y-12">
+        
+        <!-- ==========================================
+             メールアドレス
+        =========================================== -->
+        <section>
+          <h2 class="text-xl md:text-2xl font-bold text-orange-600 section-border pb-2 mb-4 flex items-center">
+            <span class="text-2xl mr-2">📧</span> 連絡先メールアドレス
+          </h2>
+          <div>
+            <label class="block text-sm font-bold text-gray-700 mb-1 required">メールアドレス</label>
+            <input type="email" name="emailAddress" required placeholder="例: sample@example.com" class="w-full bg-white border-2 border-orange-100 rounded-xl p-3 focus:ring-4 focus:ring-orange-200 focus:border-orange-400 outline-none transition-all">
+            <p class="text-xs text-gray-500 mt-1 font-bold">※登録に関する重要なご連絡に使用します。</p>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             お子様の情報
+        =========================================== -->
+        <section>
+          <h2 class="text-xl md:text-2xl font-bold text-orange-600 section-border pb-2 mb-4 flex items-center">
+            <span class="text-2xl mr-2">🎒</span> お子様の情報
+          </h2>
+          
+          <div class="bg-yellow-50 border-4 border-yellow-200 text-gray-700 p-4 rounded-2xl text-xs md:text-sm mb-6 space-y-2 font-medium">
+            <p>※特別支援学級所属の場合、保護者様との話し合いの場を設ける場合があります。予めご了承ください</p>
+            <p>※話し合いの場は、予め児童の特性を現場スタッフ側が把握したうえで安心してご参加いただけるようにするためのものです。ご参加をお断りすることはございませんが、保護者様の見守りを参加条件とさせていただくこともございます</p>
+            <p>※普通級と特別支援学級の両方に所属されている方は両方ともご選択ください</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- 学年 -->
+            <div>
+              <label class="block text-sm font-bold text-gray-700 mb-1 required">学年</label>
+              <select name="childGrade" id="childGrade" required class="w-full bg-white border-2 border-orange-100 rounded-xl p-3 focus:ring-4 focus:ring-orange-200 focus:border-orange-400 outline-none transition-all cursor-pointer">
+                <option value="">選択してください</option>
+                <option value="1年">1年</option>
+                <option value="2年">2年</option>
+                <option value="3年">3年</option>
+                <option value="4年">4年</option>
+                <option value="5年">5年</option>
+                <option value="6年">6年</option>
+              </select>
+            </div>
+            <!-- クラス（通常学級） -->
+            <div>
+              <label class="block text-sm font-bold text-gray-700 mb-1 required">クラス（通常学級）</label>
+              <input type="text" name="childClass" required placeholder="例: 1組" class="w-full bg-white border-2 border-orange-100 rounded-xl p-3 focus:ring-4 focus:ring-orange-200 focus:border-orange-400 outline-none transition-all">
+            </div>
+
+            <!-- クラス（特別支援学級） -->
+            <div class="md:col-span-2">
+              <label class="block text-sm font-bold text-gray-700 mb-1">特別支援学級のクラス <span class="text-xs text-gray-500 font-normal">（所属している場合のみご記入ください）</span></label>
+              <input type="text" name="childSpecialClass" placeholder="例: さくら組" class="w-full bg-white border-2 border-orange-100 rounded-xl p-3 focus:ring-4 focus:ring-orange-200 focus:border-orange-400 outline-none transition-all">
+            </div>
+
+            <!-- 名前（漢字・フリガナ） -->
+            <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-sm font-bold text-gray-700 mb-1 required">お名前（漢字）</label>
+                <input type="text" name="childName" required pattern="^[^\s　]+[\s　]+[^\s　]+.*$" title="姓と名の間にはスペースを入れてください" placeholder="例: 山田 太郎" class="w-full bg-white border-2 border-orange-100 rounded-xl p-3 focus:ring-4 focus:ring-orange-200 focus:border-orange-400 outline-none transition-all">
+                <p class="text-xs text-red-500 mt-1 font-bold">※必ず姓と名の間はスペースを空けてください</p>
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-gray-700 mb-1 required">ふりがな（カタカナ）</label>
+                <input type="text" name="childKana" required pattern="^[ァ-ヶー]+[\s　]+[ァ-ヶー\s　]*$" title="全角カタカナで、姓と名の間にはスペースを入れてください" placeholder="例: ヤマダ タロウ" class="w-full bg-white border-2 border-orange-100 rounded-xl p-3 focus:ring-4 focus:ring-orange-200 focus:border-orange-400 outline-none transition-all">
+                <p class="text-xs text-red-500 mt-1 font-bold">※必ず姓と名の間はスペースを空けてください</p>
+              </div>
+            </div>
+
+            <!-- 生年月日 -->
+            <div>
+              <label class="block text-sm font-bold text-gray-700 mb-1 required">生年月日</label>
+              <div class="flex items-center space-x-2">
+                <select id="birthYear" required class="bg-white border-2 border-orange-100 rounded-xl p-3 focus:ring-4 focus:ring-orange-200 focus:border-orange-400 outline-none flex-1 text-sm cursor-pointer transition-all">
+                  <option value="">年を選択</option>
+                  <option value="2014">2014年</option>
+                  <option value="2015">2015年</option>
+                  <option value="2016">2016年</option>
+                  <option value="2017">2017年</option>
+                  <option value="2018">2018年</option>
+                  <option value="2019">2019年</option>
+                  <option value="2020">2020年</option>
+                </select>
+                <span class="text-sm font-bold text-gray-600">年</span>
+                <select id="birthMonth" required class="bg-white border-2 border-orange-100 rounded-xl p-3 focus:ring-4 focus:ring-orange-200 focus:border-orange-400 outline-none w-16 md:w-20 text-sm cursor-pointer transition-all">
+                  <option value="">月</option>
+                </select>
+                <span class="text-sm font-bold text-gray-600">月</span>
+                <select id="birthDay" required class="bg-white border-2 border-orange-100 rounded-xl p-3 focus:ring-4 focus:ring-orange-200 focus:border-orange-400 outline-none w-16 md:w-20 text-sm cursor-pointer transition-all">
+                  <option value="">日</option>
+                </select>
+                <span class="text-sm font-bold text-gray-600">日</span>
+              </div>
+              <p class="text-[10px] text-gray-500 mt-1 font-bold">※学年を選ぶと該当する生まれ年に自動で絞り込まれます（手動選択も可能です）</p>
+            </div>
+
+            <!-- 性別 -->
+            <div class="md:col-span-2">
+              <label class="block text-sm font-bold text-gray-700 mb-2 required">性別</label>
+              <div class="flex items-center space-x-6 mt-1 bg-orange-50 p-3 rounded-xl border border-orange-100 inline-flex">
+                <label class="flex items-center cursor-pointer font-bold"><input type="radio" name="childGender" value="男" required class="mr-2 w-5 h-5 text-orange-500 focus:ring-orange-400 cursor-pointer"> 男</label>
+                <label class="flex items-center cursor-pointer font-bold"><input type="radio" name="childGender" value="女" required class="mr-2 w-5 h-5 text-orange-500 focus:ring-orange-400 cursor-pointer"> 女</label>
+                <label class="flex items-center cursor-pointer font-bold"><input type="radio" name="childGender" value="その他" required class="mr-2 w-5 h-5 text-orange-500 focus:ring-orange-400 cursor-pointer"> その他</label>
+              </div>
+            </div>
+
+            <!-- 担任の先生 -->
+            <div class="md:col-span-2">
+              <label class="block text-sm font-bold text-gray-700 mb-1 required">担任の先生のお名前</label>
+              <input type="text" name="childTeacher" required placeholder="例: 佐藤 先生" class="w-full bg-white border-2 border-orange-100 rounded-xl p-3 focus:ring-4 focus:ring-orange-200 focus:border-orange-400 outline-none transition-all">
+            </div>
+
+            <!-- 放課後児童クラブの所属 -->
+            <div class="md:col-span-2">
+              <label class="block text-sm font-bold text-gray-700 mb-2 required">放課後児童クラブへの所属</label>
+              <div class="flex flex-col sm:flex-row sm:items-center space-y-3 sm:space-y-0 sm:space-x-4 bg-orange-50 p-4 rounded-xl border border-orange-100">
+                <label class="flex items-center cursor-pointer font-bold"><input type="radio" name="childAfterSchoolClub" value="所属している（延長利用）" required class="mr-2 w-5 h-5 text-orange-500 focus:ring-orange-400 cursor-pointer"> 所属している（延長利用）</label>
+                <label class="flex items-center cursor-pointer font-bold"><input type="radio" name="childAfterSchoolClub" value="所属している（通常）" required class="mr-2 w-5 h-5 text-orange-500 focus:ring-orange-400 cursor-pointer"> 所属している（通常）</label>
+                <label class="flex items-center cursor-pointer font-bold"><input type="radio" name="childAfterSchoolClub" value="所属なし" required class="mr-2 w-5 h-5 text-orange-500 focus:ring-orange-400 cursor-pointer"> 所属なし</label>
+              </div>
+
+              <!-- 放課後児童クラブのルール確認エリア -->
+              <div id="clubRulesContainer" class="hidden mt-4 bg-white border-4 border-dashed border-orange-200 p-4 md:p-6 rounded-2xl shadow-sm">
+                <p class="text-sm font-extrabold text-orange-700 mb-4 text-center bg-orange-100 py-2 rounded-xl">【 放課後児童クラブ所属の方への確認事項 】<br><span class="text-xs font-normal text-orange-800">※内容をご確認の上、すべての項目にチェックを入れてください。</span></p>
+                
+                <div class="space-y-4 text-sm text-gray-700 font-medium">
+                  <label class="flex items-start cursor-pointer hover:bg-orange-50 p-3 rounded-xl transition-all border border-transparent hover:border-orange-200">
+                    <input type="checkbox" class="mt-1 mr-3 text-orange-500 focus:ring-orange-400 w-6 h-6 flex-shrink-0 cursor-pointer club-rule-checkbox">
+                    <span>
+                      ①わいわい広場が16時15分より早く下校になった場合は、放課後児童クラブのお子様は全員放課後児童クラブに再入室します。<br>
+                      <span class="text-red-600 text-xs font-bold">※注意① 16時15分以降の中止に関しては、再入室できません。</span>
+                    </span>
+                  </label>
+
+                  <label class="flex items-start cursor-pointer hover:bg-orange-50 p-3 rounded-xl transition-all border border-transparent hover:border-orange-200">
+                    <input type="checkbox" class="mt-1 mr-3 text-orange-500 focus:ring-orange-400 w-6 h-6 flex-shrink-0 cursor-pointer club-rule-checkbox">
+                    <span>
+                      ②わいわい広場から放課後児童クラブに再入室した場合、下校時間は全員17時（11月〜1月は16時45分）になります。<br>
+                      <span class="text-red-600 text-xs font-bold">※注意① わいわい広場の参加カードで早帰りを選択していても、再入室すると下校は17時（11月〜1月は16時45分）になります。</span><br>
+                      <span class="text-red-600 text-xs font-bold">※注意② それより早い下校をご希望の場合は、おうちの方の放課後児童クラブへのお迎えが必要になります。</span>
+                    </span>
+                  </label>
+
+                  <label class="flex items-start cursor-pointer hover:bg-orange-50 p-3 rounded-xl transition-all border border-transparent hover:border-orange-200">
+                    <input type="checkbox" class="mt-1 mr-3 text-orange-500 focus:ring-orange-400 w-6 h-6 flex-shrink-0 cursor-pointer club-rule-checkbox">
+                    <span>
+                      ③わいわい広場途中中止以外の理由（ご家庭の都合やお子様の希望など）で放課後児童クラブに再入室することはできません。
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             スポーツ安全保険への加入
+        =========================================== -->
+        <section>
+          <h2 class="text-xl md:text-2xl font-bold text-orange-600 section-border pb-2 mb-4 flex items-center">
+            <span class="text-2xl mr-2">🛡️</span> スポーツ安全保険への加入
+          </h2>
+          
+          <div class="bg-blue-50 border-4 border-blue-200 text-gray-700 p-5 rounded-2xl text-xs md:text-sm mb-6 space-y-2 font-medium">
+            <p class="font-bold text-blue-800 text-base mb-1">【重要事項】</p>
+            <p>・この事業は、参加者及び保護者の責任のもとに行っております。（ケガや事故等は自己責任となります）</p>
+            <p>・万一のケガ等に備えて、保護者の負担で保険等へ加入していただくことを登録条件としております。</p>
+            <p>・「スポーツ安全保険のしおり」も併せてご確認ください。</p>
+          </div>
+
+          <div class="space-y-6">
+            <div>
+              <label class="block text-sm font-bold text-gray-700 mb-2 required">スポーツ安全保険加入希望（年間保険料800円）</label>
+              <div class="flex flex-col sm:flex-row sm:items-center space-y-3 sm:space-y-0 sm:space-x-6 bg-orange-50 p-4 rounded-xl border border-orange-100">
+                <label class="flex items-center cursor-pointer font-bold"><input type="radio" name="insuranceHope" value="加入する" required class="mr-2 w-5 h-5 text-orange-500 focus:ring-orange-400 cursor-pointer"> 加入する</label>
+                <label class="flex items-center cursor-pointer font-bold"><input type="radio" name="insuranceHope" value="加入しない" required class="mr-2 w-5 h-5 text-orange-500 focus:ring-orange-400 cursor-pointer"> 加入しない（別の保険に加入済みなど）</label>
+              </div>
+            </div>
+
+            <!-- 加入する場合のチェックリストエリア -->
+            <div id="insuranceRulesContainer" class="hidden bg-white border-4 border-dashed border-orange-200 p-4 md:p-6 rounded-2xl shadow-sm">
+              <p class="text-sm font-extrabold text-orange-700 mb-4 text-center bg-orange-100 py-2 rounded-xl">【 スポーツ安全保険に関する確認事項 】<br><span class="text-xs font-normal text-orange-800">※内容をご確認の上、すべての項目にチェックを入れてください。</span></p>
+              
+              <div class="space-y-3 text-sm text-gray-700 font-medium">
+                <label class="flex items-start cursor-pointer hover:bg-orange-50 p-2 rounded-xl transition-all">
+                  <input type="checkbox" class="mt-1 mr-3 text-orange-500 focus:ring-orange-400 w-6 h-6 flex-shrink-0 cursor-pointer insurance-checkbox">
+                  <span>①放課後児童クラブ（旧留守家庭子ども会）のスポーツ安全保険は、補償範囲が異なりますのでわいわい広場では適用できません</span>
+                </label>
+
+                <label class="flex items-start cursor-pointer hover:bg-orange-50 p-2 rounded-xl transition-all">
+                  <input type="checkbox" class="mt-1 mr-3 text-orange-500 focus:ring-orange-400 w-6 h-6 flex-shrink-0 cursor-pointer insurance-checkbox">
+                  <span>②スポーツ安全保険に加入される場合、 必ずご自宅に届いたコンビニ振込票で保険料の支払いをお願いします</span>
+                </label>
+
+                <label class="flex items-start cursor-pointer hover:bg-orange-50 p-2 rounded-xl transition-all">
+                  <input type="checkbox" class="mt-1 mr-3 text-orange-500 focus:ring-orange-400 w-6 h-6 flex-shrink-0 cursor-pointer insurance-checkbox">
+                  <span>③「加入する」をご選択いただき、申込が完了した時点で支払い義務が発生します</span>
+                </label>
+
+                <label class="flex items-start cursor-pointer hover:bg-orange-50 p-2 rounded-xl transition-all">
+                  <input type="checkbox" class="mt-1 mr-3 text-orange-500 focus:ring-orange-400 w-6 h-6 flex-shrink-0 cursor-pointer insurance-checkbox">
+                  <span>④誤って「加入する」をご選択された場合でもキャンセルはできません</span>
+                </label>
+
+                <label class="flex items-start cursor-pointer hover:bg-orange-50 p-2 rounded-xl transition-all">
+                  <input type="checkbox" class="mt-1 mr-3 text-orange-500 focus:ring-orange-400 w-6 h-6 flex-shrink-0 cursor-pointer insurance-checkbox">
+                  <span>⑤保険適用期間は加入手続き日～令和9年3月31日までとなります（年度末までとなります）</span>
+                </label>
+
+                <label class="flex items-start cursor-pointer hover:bg-orange-50 p-2 rounded-xl transition-all">
+                  <input type="checkbox" class="mt-1 mr-3 text-orange-500 focus:ring-orange-400 w-6 h-6 flex-shrink-0 cursor-pointer insurance-checkbox">
+                  <span>⑥年度途中で加入された場合でも満額の年間保険料（800円）となります</span>
+                </label>
+
+                <label class="flex items-start cursor-pointer hover:bg-orange-50 p-2 rounded-xl transition-all">
+                  <input type="checkbox" class="mt-1 mr-3 text-orange-500 focus:ring-orange-400 w-6 h-6 flex-shrink-0 cursor-pointer insurance-checkbox">
+                  <span>⑦先に保険加入手続きが行われ、その後コンビニ払込票をご自宅に郵送させていただきます。そのため、保険料の支払先は運営受託会社リーフラス(株)へのお支払いとなります</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 加入しない場合のチェックリストエリア -->
+            <div id="nonInsuranceContainer" class="hidden mt-4 bg-white border-4 border-dashed border-blue-200 p-4 md:p-6 rounded-2xl shadow-sm">
+              <p class="text-sm font-extrabold text-blue-700 mb-4 text-center bg-blue-100 py-2 rounded-xl">【 加入済みの保険に関する確認事項 】<br><span class="text-xs font-normal text-blue-800">※ご加入いただいている保険に下記の補償内容が含まれている事をご確認いただきチェック欄に「✓」をつけてください。</span></p>
+              
+              <div class="space-y-4 text-sm text-gray-700 mb-6 font-medium">
+                <label class="flex items-start cursor-pointer hover:bg-blue-50 p-3 rounded-xl transition-all border border-transparent hover:border-blue-200">
+                  <input type="checkbox" class="mt-1 mr-3 text-blue-500 focus:ring-blue-400 w-6 h-6 flex-shrink-0 cursor-pointer non-insurance-checkbox">
+                  <span>①わいわい広場の活動でケガをした際、保険がおりることを確認しました</span>
+                </label>
+
+                <label class="flex items-start cursor-pointer hover:bg-blue-50 p-3 rounded-xl transition-all border border-transparent hover:border-blue-200">
+                  <input type="checkbox" class="mt-1 mr-3 text-blue-500 focus:ring-blue-400 w-6 h-6 flex-shrink-0 cursor-pointer non-insurance-checkbox">
+                  <span>②わいわい広場で他者にケガをさせた際に賠償されることを確認しました</span>
+                </label>
+
+                <label class="flex items-start cursor-pointer hover:bg-blue-50 p-3 rounded-xl transition-all border border-transparent hover:border-blue-200">
+                  <input type="checkbox" class="mt-1 mr-3 text-blue-500 focus:ring-blue-400 w-6 h-6 flex-shrink-0 cursor-pointer non-insurance-checkbox">
+                  <span>③わいわい広場で何かを壊した際に賠償されることを確認しました</span>
+                </label>
+              </div>
+
+              <p class="text-red-600 text-sm font-bold mb-6 text-center">※注意① ３つの項目すべてにチェックを入れることができない保険内容の場合は、スポーツ安全保険に加入してください</p>
+
+              <div class="border-t-2 border-dashed border-blue-200 pt-5">
+                <div class="flex justify-between items-end mb-3">
+                  <label class="block text-sm font-bold text-gray-700 required">加入済みの保険名</label>
+                  <button type="button" onclick="addExistingInsurance()" class="text-sm bg-blue-100 hover:bg-blue-200 text-blue-700 py-1 px-4 rounded-full font-bold shadow-sm transition-all transform hover:scale-105">＋ 追加する</button>
+                </div>
+                <div id="existing-insurance-container" class="space-y-3">
+                  <!-- JavaScriptで初期枠を生成します -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ==========================================
+             保護者の情報
+        =========================================== -->
+        <section>
+          <h2 class="text-xl md:text-2xl font-bold text-orange-600 section-border pb-2 mb-4 flex items-center">
+            <span class="text-2xl mr-2">👨‍👩‍👧</span> 保護者の情報
+          </h2>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-sm font-bold text-gray-700 mb-1 required">お名前（漢字）</label>
+                <input type="text" name="parentName" required pattern="^[^\s　]+[\s　]+[^\s　]+.*$" title="姓と名の間にはスペースを入れてください" placeholder="例: 山田 花子" class="w-full bg-white border-2 border-orange-100 rounded-xl p-3 focus:ring-4 focus:ring-orange-200 focus:border-orange-400 outline-none transition-all">
+                <p class="text-xs text-red-500 mt-1 font-bold">※必ず姓と名の間はスペースを空けてください</p>
+              </div>
+              <div>
+                <label class="block text-sm font-bold text-gray-700 mb-1 required">ふりがな（カタカナ）</label>
+                <input type="text" name="parentKana" required pattern="^[ァ-ヶー]+[\s　]+[ァ-ヶー\s　]*$" title="全角カタカナで、姓と名の間にはスペースを入れてください" placeholder="例: ヤマダ ハナコ" class="w-full bg-white border-2 border-orange-100 rounded-xl p-3 focus:ring-4 focus:ring-orange-200 focus:border-orange-400 outline-none transition-all">
+                <p class="text-xs text-red-500 mt-1 font-bold">※必ず姓と名の間はスペースを空けてください</p>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-sm font-bold text-gray-700 mb-1">電話番号（固定・携帯）</label>
+              <input type="tel" name="parentPhone" pattern="\d{2,5}-\d{1,4}-\d{3,4}" title="ハイフン（-）を含めた形式（例: 03-1234-5678）で入力してください" placeholder="例: 090-1234-5678" class="w-full bg-white border-2 border-orange-100 rounded-xl p-3 focus:ring-4 focus:ring-orange-200 focus:border-orange-400 outline-none transition-all">
+              <p class="text-xs text-gray-500 mt-1 font-bold">※ハイフン（-）を入れてください（任意）</p>
+            </div>
+            <div>
+              <label class="block text-sm font-bold text-gray-700 mb-1 required">郵便番号</label>
+              <input type="text" name="parentZip" required pattern="\d{3}-\d{4}" title="ハイフン（-）を含めた形式（例: 123-4567）で入力してください" placeholder="例: 123-4567" class="w-full bg-white border-2 border-orange-100 rounded-xl p-3 focus:ring-4 focus:ring-orange-200 focus:border-orange-400 outline-none transition-all">
+              <p class="text-xs text-gray-500 mt-1 font-bold">※ハイフン（-）を入れてください</p>
+            </div>
+
+            <div class="md:col-span-2">
+              <label class="block text-sm font-bold text-gray-700 mb-1 required">住所</label>
+              <input type="text" name="parentAddress" required placeholder="例: 〇〇区〇〇 1-2-3" class="w-full bg-white border-2 border-orange-100 rounded-xl p-3 focus:ring-4 focus:ring-orange-200 focus:border-orange-400 outline-none transition-all">
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             在校生の兄弟・姉妹
+        =========================================== -->
+        <section>
+          <div class="flex justify-between items-end section-border pb-2 mb-4">
+            <h2 class="text-xl md:text-2xl font-bold text-orange-600 flex items-center">
+              <span class="text-2xl mr-2">👦👧</span> 在校生の兄弟・姉妹
+            </h2>
+            <button type="button" onclick="addSibling()" class="text-sm bg-orange-100 hover:bg-orange-200 text-orange-700 py-1 px-4 rounded-full font-bold shadow-sm transition-all transform hover:scale-105">＋ 追加する</button>
+          </div>
+          <p class="text-xs text-gray-500 mb-4 font-bold">※在校生のご兄弟・姉妹がいらっしゃる場合はご記入ください。</p>
+          
+          <div id="siblings-container" class="space-y-4">
+            <!-- JavaScriptで初期枠を生成します -->
+          </div>
+        </section>
+
+        <!-- ==========================================
+             緊急連絡先
+        =========================================== -->
+        <section>
+          <div class="flex justify-between items-end section-border pb-2 mb-4">
+            <h2 class="text-xl md:text-2xl font-bold text-orange-600 flex items-center">
+              <span class="text-2xl mr-2">📞</span> 緊急連絡先
+            </h2>
+            <button type="button" onclick="addEmergency()" class="text-sm bg-orange-100 hover:bg-orange-200 text-orange-700 py-1 px-4 rounded-full font-bold shadow-sm transition-all transform hover:scale-105">＋ 追加する</button>
+          </div>
+          <p class="text-xs text-gray-500 mb-4 font-bold">※保護者様と連絡がつかない場合の緊急連絡先をご記入ください。</p>
+
+          <div id="emergency-container" class="space-y-4">
+            <!-- JavaScriptで初期枠を生成します -->
+          </div>
+        </section>
+
+        <!-- ==========================================
+             かかりつけの病院
+        =========================================== -->
+        <section>
+          <h2 class="text-xl md:text-2xl font-bold text-orange-600 section-border pb-2 mb-4 flex items-center">
+            <span class="text-2xl mr-2">🏥</span> かかりつけの病院
+          </h2>
+          <p class="text-xs text-gray-500 mb-4 font-bold">※かかりつけの病院がある場合はご記入ください。</p>
+          
+          <div class="bg-yellow-50 border-4 border-yellow-100 p-4 md:p-6 rounded-2xl">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div class="bg-white p-4 border-2 border-yellow-200 rounded-xl shadow-sm hover:border-orange-300 transition-colors">
+                <label class="block text-sm font-bold text-gray-700 mb-2 text-center bg-yellow-100 py-1 rounded-full">内科</label>
+                <input type="text" name="hospitalPhysician" placeholder="病院名 (例: 〇〇小児科)" class="w-full bg-white border-2 border-orange-50 rounded-lg p-2 text-sm focus:ring-2 focus:ring-orange-200 focus:border-orange-400 outline-none mb-3">
+                <input type="tel" name="hpPhysPhone" placeholder="電話番号 (例: 03-1234-5678)" class="w-full bg-white border-2 border-orange-50 rounded-lg p-2 text-sm focus:ring-2 focus:ring-orange-200 focus:border-orange-400 outline-none">
+              </div>
+              <div class="bg-white p-4 border-2 border-yellow-200 rounded-xl shadow-sm hover:border-orange-300 transition-colors">
+                <label class="block text-sm font-bold text-gray-700 mb-2 text-center bg-yellow-100 py-1 rounded-full">外科</label>
+                <input type="text" name="hospitalSurgeon" placeholder="病院名 (例: 〇〇整形外科)" class="w-full bg-white border-2 border-orange-50 rounded-lg p-2 text-sm focus:ring-2 focus:ring-orange-200 focus:border-orange-400 outline-none mb-3">
+                <input type="tel" name="hpSurgPhone" placeholder="電話番号 (例: 03-1234-5678)" class="w-full bg-white border-2 border-orange-50 rounded-lg p-2 text-sm focus:ring-2 focus:ring-orange-200 focus:border-orange-400 outline-none">
+              </div>
+              <div class="bg-white p-4 border-2 border-yellow-200 rounded-xl shadow-sm hover:border-orange-300 transition-colors">
+                <label class="block text-sm font-bold text-gray-700 mb-2 text-center bg-yellow-100 py-1 rounded-full">その他</label>
+                <input type="text" name="hospitalOther" placeholder="病院名 (例: 〇〇眼科)" class="w-full bg-white border-2 border-orange-50 rounded-lg p-2 text-sm focus:ring-2 focus:ring-orange-200 focus:border-orange-400 outline-none mb-3">
+                <input type="tel" name="hpOthPhone" placeholder="電話番号 (例: 03-1234-5678)" class="w-full bg-white border-2 border-orange-50 rounded-lg p-2 text-sm focus:ring-2 focus:ring-orange-200 focus:border-orange-400 outline-none">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             お子様の健康状態・備考
+        =========================================== -->
+        <section>
+          <h2 class="text-xl md:text-2xl font-bold text-orange-600 section-border pb-2 mb-4 flex items-center">
+            <span class="text-2xl mr-2">📝</span> お子様の健康状態・備考
+          </h2>
+          <p class="text-xs text-gray-500 mb-4 font-bold">※アレルギーや持病、配慮が必要な事項など、健康状態に関する特記事項があればご記入ください。</p>
+          <div>
+            <textarea name="childHealthNotes" rows="4" placeholder="例: 卵アレルギーがあります。〇〇の配慮をお願いします。" class="w-full bg-white border-2 border-orange-100 rounded-2xl p-4 focus:ring-4 focus:ring-orange-200 focus:border-orange-400 outline-none transition-all resize-none"></textarea>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             最終注意事項・同意
+        =========================================== -->
+        <section>
+          <h2 class="text-xl md:text-2xl font-bold text-orange-600 section-border pb-2 mb-4 flex items-center">
+            <span class="text-2xl mr-2">⚠️</span> ご登録にあたっての注意事項
+          </h2>
+          
+          <div class="bg-red-50 border-4 border-dashed border-red-200 p-4 md:p-6 rounded-2xl shadow-sm space-y-4">
+            <p class="text-sm font-extrabold text-red-700 text-center bg-red-100 py-2 rounded-xl mb-2">【 最終確認事項 】<br><span class="text-xs font-normal text-red-800">※以下の内容を必ずご確認の上、すべての項目にチェックを入れてください。</span></p>
+            
+            <div class="space-y-4 text-sm text-gray-700 font-medium">
+              <!-- ① -->
+              <label class="flex items-start cursor-pointer hover:bg-red-100/50 p-3 rounded-xl transition-all border border-transparent hover:border-red-200">
+                <input type="checkbox" required class="mt-1 mr-3 text-red-500 focus:ring-red-400 w-6 h-6 flex-shrink-0 cursor-pointer final-rule-checkbox">
+                <span>
+                  ①わいわい広場は重大な事故が発生しないように安全管理を行って実施しているが、子どもが自由に、主体的に遊ぶ場であり、遊びの中でケガをする事があります。児童のケガや事故等は、原則として参加者の自己責任となります。（自身のケガ、他者にケガをさせた、物を壊した等すべて各ご家庭のご負担となります）
+                </span>
+              </label>
+
+              <!-- ② -->
+              <label class="flex items-start cursor-pointer hover:bg-red-100/50 p-3 rounded-xl transition-all border border-transparent hover:border-red-200">
+                <input type="checkbox" required class="mt-1 mr-3 text-red-500 focus:ring-red-400 w-6 h-6 flex-shrink-0 cursor-pointer final-rule-checkbox">
+                <span>
+                  ②スポーツ安全保険は所属先毎に加入する必要があるため、放課後児童クラブやスポーツ団体などで加入しているスポーツ安全保険は、わいわい広場では保険適用外となります。
+                </span>
+              </label>
+
+              <!-- ③ -->
+              <label class="flex items-start cursor-pointer hover:bg-red-100/50 p-3 rounded-xl transition-all border border-transparent hover:border-red-200">
+                <input type="checkbox" required class="mt-1 mr-3 text-red-500 focus:ring-red-400 w-6 h-6 flex-shrink-0 cursor-pointer final-rule-checkbox">
+                <span>
+                  ③スポーツ安全保険に加入しない場合、各家庭で加入している保険がわいわい広場での活動でのケガや事故に適用されることを必ず確認してください。保険の加入はわいわい広場参加の必須条件です。<br>
+                  <span class="text-red-600 text-xs font-bold">※注意① 必須項目のため、スポーツ安全保険に「加入する」をご選択いただいている方もチェックをお願いいたします</span>
+                </span>
+              </label>
+
+              <!-- ④ -->
+              <label class="flex items-start cursor-pointer hover:bg-red-100/50 p-3 rounded-xl transition-all border border-transparent hover:border-red-200">
+                <input type="checkbox" required class="mt-1 mr-3 text-red-500 focus:ring-red-400 w-6 h-6 flex-shrink-0 cursor-pointer final-rule-checkbox">
+                <span>
+                  ④わいわい広場に参加する場合は保護者が記入した参加カードの提出が必要になります。参加カード忘れや、押印又は署名がない場合は参加ができません。（お子様をそのまま下校させます）
+                </span>
+              </label>
+
+              <!-- ⑤ -->
+              <label class="flex items-start cursor-pointer hover:bg-red-100/50 p-3 rounded-xl transition-all border border-transparent hover:border-red-200">
+                <input type="checkbox" required class="mt-1 mr-3 text-red-500 focus:ring-red-400 w-6 h-6 flex-shrink-0 cursor-pointer final-rule-checkbox">
+                <span>
+                  ⑤雨天や猛暑などの天候の状況、災害や事件・事故などの緊急を要する事態等により中止する場合があります。本申込後に配付されますわいわい広場メール（マチコミ）にご登録いただき、中止連絡を受け取れるようご準備ください。
+                </span>
+              </label>
+
+              <!-- ⑥ -->
+              <label class="flex items-start cursor-pointer hover:bg-red-100/50 p-3 rounded-xl transition-all border border-transparent hover:border-red-200">
+                <input type="checkbox" required class="mt-1 mr-3 text-red-500 focus:ring-red-400 w-6 h-6 flex-shrink-0 cursor-pointer final-rule-checkbox">
+                <span>
+                  ⑥わいわい広場の広報物や関係者の研修資料等に写真を掲載することがあります。※支障のある方はお申し出ください。
+                </span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- 送信ボタン -->
+        <div class="pt-8 text-center pb-4">
+          <button type="submit" id="submitBtn" class="w-full md:w-2/3 bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-xl py-5 px-8 rounded-full shadow-[0_6px_0_#c2410c] active:shadow-[0_0px_0_#c2410c] active:translate-y-[6px] transition-all duration-100">
+            🚀 アンケートを送信する！
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 完了画面 -->
+    <div id="successContainer" class="hidden p-10 md:p-16 text-center space-y-6 my-10 bg-orange-50 mx-4 rounded-3xl border-4 border-dashed border-orange-200">
+      <div class="inline-flex items-center justify-center w-24 h-24 rounded-full bg-white shadow-lg text-4xl border-4 border-orange-200 animate-bounce">
+        🎉
+      </div>
+      <h2 class="text-2xl md:text-4xl font-extrabold text-orange-600">送信が完了しました！</h2>
+      <p class="text-gray-700 font-bold text-lg leading-relaxed">ご登録ありがとうございます。<br>アンケート内容は正常に記録されました✨</p>
+    </div>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // --- 関数定義 ---
+
+    // 兄弟・姉妹の枠を追加する処理
+    function addSibling(isInitial = false) {
+      const container = document.getElementById('siblings-container');
+      if (!container) return;
+      const index = container.children.length + 1;
+      
+      const html = `
+        <div class="relative bg-orange-50 border-2 border-orange-100 p-5 rounded-2xl">
+          <h4 class="text-sm font-extrabold text-orange-600 mb-3 bg-white inline-block px-3 py-1 rounded-full shadow-sm">👦👧 兄弟・姉妹 ${index}</h4>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">お名前</label>
+              <input type="text" name="siblingName[]" pattern="^[^\\s　]+[\\s　]+[^\\s　]+.*$" title="姓と名の間にはスペースを入れてください" placeholder="例: 山田 次郎" class="w-full bg-white border-2 border-orange-100 rounded-xl p-3 text-sm focus:ring-4 focus:ring-orange-200 focus:border-orange-400 outline-none transition-all">
+              <p class="text-[10px] text-red-500 mt-1 font-bold">※必ず姓と名の間はスペースを空けてください</p>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">学年</label>
+              <select name="siblingGrade[]" class="w-full bg-white border-2 border-orange-100 rounded-xl p-3 text-sm focus:ring-4 focus:ring-orange-200 focus:border-orange-400 outline-none cursor-pointer transition-all">
+                <option value="">選択</option>
+                <option value="1年">1年</option><option value="2年">2年</option>
+                <option value="3年">3年</option><option value="4年">4年</option>
+                <option value="5年">5年</option><option value="6年">6年</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">クラス</label>
+              <input type="text" name="siblingClass[]" placeholder="例: 2組" class="w-full bg-white border-2 border-orange-100 rounded-xl p-3 text-sm focus:ring-4 focus:ring-orange-200 focus:border-orange-400 outline-none transition-all">
+            </div>
+          </div>
+          ${!isInitial ? `<button type="button" onclick="this.parentElement.remove()" class="absolute top-4 right-4 text-xs bg-red-100 text-red-600 font-bold px-3 py-1 rounded-full hover:bg-red-200 transition-colors">✕ 削除</button>` : ''}
+        </div>
+      `;
+      container.insertAdjacentHTML('beforeend', html);
+    }
+
+    // 緊急連絡先の枠を追加する処理
+    function addEmergency(isInitial = false) {
+      const container = document.getElementById('emergency-container');
+      if (!container) return;
+      const index = container.children.length + 1;
+      
+      const html = `
+        <div class="relative bg-orange-50 border-2 border-orange-100 p-5 rounded-2xl">
+          <h4 class="text-sm font-extrabold text-orange-600 mb-3 bg-white inline-block px-3 py-1 rounded-full shadow-sm">📞 連絡先 ${index}</h4>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1 ${isInitial ? 'required' : ''}">お名前</label>
+              <input type="text" name="emgName[]" ${isInitial ? 'required' : ''} pattern="^[^\\s　]+[\\s　]+[^\\s　]+.*$" title="姓と名の間にはスペースを入れてください" placeholder="例: 山田 一郎" class="w-full bg-white border-2 border-orange-100 rounded-xl p-3 text-sm focus:ring-4 focus:ring-orange-200 focus:border-orange-400 outline-none transition-all">
+              <p class="text-[10px] text-red-500 mt-1 font-bold">※必ず姓と名の間はスペースを空けてください</p>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1 ${isInitial ? 'required' : ''}">続柄</label>
+              <input type="text" name="emgRel[]" ${isInitial ? 'required' : ''} placeholder="例: 祖父" class="w-full bg-white border-2 border-orange-100 rounded-xl p-3 text-sm focus:ring-4 focus:ring-orange-200 focus:border-orange-400 outline-none transition-all">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1 ${isInitial ? 'required' : ''}">電話番号</label>
+              <input type="tel" name="emgPhone[]" ${isInitial ? 'required' : ''} pattern="\\d{2,5}-\\d{1,4}-\\d{3,4}" title="ハイフン（-）を含めた形式で入力してください" placeholder="例: 090-0000-0000" class="w-full bg-white border-2 border-orange-100 rounded-xl p-3 text-sm focus:ring-4 focus:ring-orange-200 focus:border-orange-400 outline-none transition-all">
+              <p class="text-[10px] text-gray-500 mt-1 font-bold">※ハイフン（-）を入れてください</p>
+            </div>
+          </div>
+          ${!isInitial ? `<button type="button" onclick="this.parentElement.remove()" class="absolute top-4 right-4 text-xs bg-red-100 text-red-600 font-bold px-3 py-1 rounded-full hover:bg-red-200 transition-colors">✕ 削除</button>` : ''}
+        </div>
+      `;
+      container.insertAdjacentHTML('beforeend', html);
+    }
+
+    // 加入済み保険の枠を追加する処理
+    function addExistingInsurance(isInitial = false) {
+      const container = document.getElementById('existing-insurance-container');
+      if (!container) return;
+      const html = `
+        <div class="flex items-center space-x-2">
+          <input type="text" name="existingInsurance[]" placeholder="例: 〇〇共済、〇〇傷害保険" class="w-full bg-white border-2 border-blue-100 rounded-xl p-3 text-sm focus:ring-4 focus:ring-blue-200 focus:border-blue-400 outline-none transition-all">
+          ${!isInitial ? `<button type="button" onclick="this.parentElement.remove()" class="text-xs bg-red-100 text-red-600 font-bold px-3 py-2 rounded-lg hover:bg-red-200 transition-colors whitespace-nowrap">✕</button>` : ''}
+        </div>
+      `;
+      container.insertAdjacentHTML('beforeend', html);
+      
+      const isNotJoining = document.querySelector('input[name="insuranceHope"][value="加入しない"]')?.checked;
+      const inputs = document.querySelectorAll('input[name="existingInsurance[]"]');
+      if (inputs.length > 0 && isNotJoining) {
+        inputs[0].required = true;
+      }
+    }
+
+
+    // --- メインの初期化処理（確実にすべてを読み込ませる） ---
+    function initializeApp() {
+      // 1. 生年月日の選択肢生成
+      const monthSelect = document.getElementById('birthMonth');
+      const daySelect = document.getElementById('birthDay');
+      const yearSelect = document.getElementById('birthYear');
+      const gradeSelect = document.getElementById('childGrade');
+
+      if (monthSelect && monthSelect.options.length <= 1) {
+        for(let i=1; i<=12; i++) {
+          monthSelect.innerHTML += `<option value="${i}">${i}</option>`;
+        }
+      }
+      if (daySelect && daySelect.options.length <= 1) {
+        for(let i=1; i<=31; i++) {
+          daySelect.innerHTML += `<option value="${i}">${i}</option>`;
+        }
+      }
+
+      // 2. 学年と年の連動
+      if (gradeSelect && yearSelect) {
+        gradeSelect.addEventListener('change', function(e) {
+          const grade = e.target.value;
+          yearSelect.innerHTML = '<option value="">年を選択</option>';
+          
+          let year1, year2;
+          switch (grade) {
+            case '1年': year1 = 2019; year2 = 2020; break;
+            case '2年': year1 = 2018; year2 = 2019; break;
+            case '3年': year1 = 2017; year2 = 2018; break;
+            case '4年': year1 = 2016; year2 = 2017; break;
+            case '5年': year1 = 2015; year2 = 2016; break;
+            case '6年': year1 = 2014; year2 = 2015; break;
+          }
+          
+          if (year1 && year2) {
+            yearSelect.innerHTML += `<option value="${year1}">${year1}年 (4月〜12月生まれ)</option>`;
+            yearSelect.innerHTML += `<option value="${year2}">${year2}年 (1月〜4月1日生まれ)</option>`;
+          } else {
+            yearSelect.innerHTML = `
+              <option value="">年を選択</option>
+              <option value="2014">2014年</option>
+              <option value="2015">2015年</option>
+              <option value="2016">2016年</option>
+              <option value="2017">2017年</option>
+              <option value="2018">2018年</option>
+              <option value="2019">2019年</option>
+              <option value="2020">2020年</option>
+            `;
+          }
+        });
+      }
+
+      // 3. 放課後児童クラブのルール表示切り替え処理
+      const clubRadios = document.querySelectorAll('input[name="childAfterSchoolClub"]');
+      const clubRulesContainer = document.getElementById('clubRulesContainer');
+      const clubCheckboxes = document.querySelectorAll('.club-rule-checkbox');
+
+      clubRadios.forEach(radio => {
+        radio.addEventListener('change', function() {
+          if (!clubRulesContainer) return;
+          if (this.value === '所属している（延長利用）' || this.value === '所属している（通常）') {
+            clubRulesContainer.classList.remove('hidden');
+            clubCheckboxes.forEach(cb => cb.required = true);
+          } else {
+            clubRulesContainer.classList.add('hidden');
+            clubCheckboxes.forEach(cb => {
+              cb.required = false;
+              cb.checked = false;
+            });
+          }
+        });
+      });
+
+      // 4. スポーツ安全保険の表示切り替え処理
+      const insuranceRadios = document.querySelectorAll('input[name="insuranceHope"]');
+      const insuranceRulesContainer = document.getElementById('insuranceRulesContainer');
+      const insuranceCheckboxes = document.querySelectorAll('.insurance-checkbox');
+      const nonInsuranceContainer = document.getElementById('nonInsuranceContainer');
+      const nonInsuranceCheckboxes = document.querySelectorAll('.non-insurance-checkbox');
+
+      insuranceRadios.forEach(radio => {
+        radio.addEventListener('change', function() {
+          if (this.value === '加入する') {
+            if(insuranceRulesContainer) insuranceRulesContainer.classList.remove('hidden');
+            insuranceCheckboxes.forEach(cb => cb.required = true);
+
+            if(nonInsuranceContainer) nonInsuranceContainer.classList.add('hidden');
+            nonInsuranceCheckboxes.forEach(cb => {
+              cb.required = false;
+              cb.checked = false;
+            });
+            const existingInputs = document.querySelectorAll('input[name="existingInsurance[]"]');
+            if(existingInputs.length > 0) existingInputs[0].required = false;
+
+          } else if (this.value === '加入しない') {
+            if(insuranceRulesContainer) insuranceRulesContainer.classList.add('hidden');
+            insuranceCheckboxes.forEach(cb => {
+              cb.required = false;
+              cb.checked = false;
+            });
+
+            if(nonInsuranceContainer) nonInsuranceContainer.classList.remove('hidden');
+            nonInsuranceCheckboxes.forEach(cb => cb.required = true);
+            const existingInputs = document.querySelectorAll('input[name="existingInsurance[]"]');
+            if(existingInputs.length > 0) existingInputs[0].required = true;
+          }
+        });
+      });
+
+      // 5. 郵便番号から住所を自動入力する処理
+      const zipInput = document.querySelector('input[name="parentZip"]');
+      if (zipInput) {
+        zipInput.addEventListener('input', function(e) {
+          const zip = e.target.value.replace(/-/g, '');
+          if (zip.length === 7) {
+            fetch(`https://zipcloud.ibsnet.co.jp/api/search?zipcode=${zip}`)
+              .then(response => response.json())
+              .then(data => {
+                if (data.status === 200 && data.results) {
+                  const result = data.results[0];
+                  const addrInput = document.querySelector('input[name="parentAddress"]');
+                  if (addrInput) addrInput.value = result.address2 + result.address3;
+                }
+              })
+              .catch(err => console.error('住所自動入力エラー:', err));
+          }
+        });
+      }
+
+      // 6. フォーム送信処理
+      const registrationForm = document.getElementById('registrationForm');
+      if (registrationForm) {
+        registrationForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+          
+          const submitBtn = document.getElementById('submitBtn');
+          submitBtn.disabled = true;
+          submitBtn.classList.remove('shadow-[0_6px_0_#c2410c]', 'active:shadow-[0_0px_0_#c2410c]', 'active:translate-y-[6px]');
+          submitBtn.classList.add('translate-y-[6px]', 'bg-gray-400', 'cursor-not-allowed');
+          submitBtn.innerHTML = '🚀 送信中です...';
+
+          const formData = new FormData(this);
+          
+          let combinedClass = formData.get('childClass') || '';
+          const specialClass = formData.get('childSpecialClass');
+          if (specialClass && specialClass.trim() !== '') {
+            combinedClass += ' / ' + specialClass;
+          }
+          
+          const bYear = document.getElementById('birthYear')?.value || '';
+          const bMonth = (document.getElementById('birthMonth')?.value || '').padStart(2, '0');
+          const bDay = (document.getElementById('birthDay')?.value || '').padStart(2, '0');
+          const childBirthDate = `${bYear}/${bMonth}/${bDay}`;
+
+          const data = {
+            emailAddress: formData.get('emailAddress'),
+            childGrade: formData.get('childGrade'),
+            childClass: combinedClass,
+            childName: formData.get('childName'),
+            childKana: formData.get('childKana'),
+            childBirthDate: childBirthDate,
+            childGender: formData.get('childGender'),
+            childTeacher: formData.get('childTeacher'),
+            childAfterSchoolClub: formData.get('childAfterSchoolClub'),
+            insuranceHope: formData.get('insuranceHope'),
+            parentName: formData.get('parentName'),
+            parentKana: formData.get('parentKana'),
+            parentPhone: formData.get('parentPhone'),
+            parentZip: formData.get('parentZip'),
+            parentAddress: formData.get('parentAddress'),
+          };
+
+          const existingInsurances = formData.getAll('existingInsurance[]');
+          let existingArr = [];
+          for(let i=0; i < existingInsurances.length; i++) {
+            if(existingInsurances[i].trim() !== '') {
+              existingArr.push(existingInsurances[i]);
+            }
+          }
+          data.existingInsuranceInfo = existingArr.length > 0 ? existingArr.join(' / ') : '';
+
+          const siblingNames = formData.getAll('siblingName[]');
+          const siblingGrades = formData.getAll('siblingGrade[]');
+          const siblingClasses = formData.getAll('siblingClass[]');
+          let siblingsArr = [];
+          for(let i=0; i < siblingNames.length; i++) {
+            if(siblingNames[i].trim() !== '') {
+              siblingsArr.push(`${siblingNames[i]} (${siblingGrades[i]} ${siblingClasses[i]})`);
+            }
+          }
+          data.siblingsInfo = siblingsArr.length > 0 ? siblingsArr.join(' / ') : 'なし';
+
+          const emgNames = formData.getAll('emgName[]');
+          const emgRels = formData.getAll('emgRel[]');
+          const emgPhones = formData.getAll('emgPhone[]');
+          let emgArr = [];
+          for(let i=0; i < emgNames.length; i++) {
+            if(emgNames[i].trim() !== '') {
+              emgArr.push(`${emgNames[i]} [続柄:${emgRels[i]}] TEL:${emgPhones[i]}`);
+            }
+          }
+          data.emergencyInfo = emgArr.join('\n');
+
+          const hospitalArr = [];
+          const hpPhys = formData.get('hospitalPhysician');
+          const hpPhysPhone = formData.get('hpPhysPhone');
+          const hpSurg = formData.get('hospitalSurgeon');
+          const hpSurgPhone = formData.get('hpSurgPhone');
+          const hpOth = formData.get('hospitalOther');
+          const hpOthPhone = formData.get('hpOthPhone');
+          
+          if (hpPhys && hpPhys.trim() !== '') hospitalArr.push(`内科: ${hpPhys}` + (hpPhysPhone ? ` (TEL: ${hpPhysPhone})` : ''));
+          if (hpSurg && hpSurg.trim() !== '') hospitalArr.push(`外科: ${hpSurg}` + (hpSurgPhone ? ` (TEL: ${hpSurgPhone})` : ''));
+          if (hpOth && hpOth.trim() !== '') hospitalArr.push(`その他: ${hpOth}` + (hpOthPhone ? ` (TEL: ${hpOthPhone})` : ''));
+          data.hospitalInfo = hospitalArr.length > 0 ? hospitalArr.join('\n') : 'なし';
+
+          data.childHealthNotes = formData.get('childHealthNotes') || '特になし';
+
+          if (typeof google !== 'undefined' && google.script && google.script.run) {
+            google.script.run
+              .withSuccessHandler(function(response) {
+                showSuccess();
+              })
+              .withFailureHandler(function(error) {
+                alert('エラーが発生しました: ' + error.message);
+                resetButton();
+              })
+              .processFormSubmit(data);
+          } else {
+            console.log("送信されるデータ:", data);
+            setTimeout(() => {
+              showSuccess();
+            }, 1500);
+          }
+
+          function showSuccess() {
+            document.getElementById('formContainer').classList.add('hidden');
+            document.getElementById('successContainer').classList.remove('hidden');
+            window.scrollTo(0, 0);
+          }
+
+          function resetButton() {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '🚀 アンケートを送信する！';
+            submitBtn.classList.remove('translate-y-[6px]', 'bg-gray-400', 'cursor-not-allowed');
+            submitBtn.classList.add('shadow-[0_6px_0_#c2410c]', 'active:shadow-[0_0px_0_#c2410c]', 'active:translate-y-[6px]', 'bg-orange-500');
+          }
+        });
+      }
+
+      // 7. 初期枠の生成（画面表示時に確実に実行する）
+      // すでに枠が作られている場合は重複させないように中身をクリアしてから生成します
+      const siblingsContainer = document.getElementById('siblings-container');
+      if (siblingsContainer) siblingsContainer.innerHTML = '';
+      addSibling(true);
+
+      const emergencyContainer = document.getElementById('emergency-container');
+      if (emergencyContainer) emergencyContainer.innerHTML = '';
+      addEmergency(true);
+
+      const existingInsuranceContainer = document.getElementById('existing-insurance-container');
+      if (existingInsuranceContainer) existingInsuranceContainer.innerHTML = '';
+      addExistingInsurance(true);
+      addExistingInsurance(false);
+
+    }
+
+    // --- 安全な実行トリガー ---
+    // ページが読み込み中であれば完了を待ってから実行、すでに完了していれば即座に実行します
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initializeApp);
+    } else {
+      initializeApp();
+    }
+  </script>
+</body>
+</html>
